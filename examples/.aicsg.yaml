@@ -1,0 +1,48 @@
+# Example AICSG Configuration File
+# Copy this to your project root and customize as needed
+
+version: 1.0
+
+scan:
+  # Languages to scan
+  languages:
+    - python
+    - javascript
+    - java
+    - go
+
+  # Paths to exclude from scanning
+  exclude_paths:
+    - node_modules/
+    - venv/
+    - .venv/
+    - __pycache__/
+    - "*.test.js"
+    - "*.spec.ts"
+    - "test_*.py"
+    - .git/
+
+  # Minimum severity level to report
+  # Options: critical, high, medium, low, info
+  severity_threshold: medium
+
+ai_detection:
+  # Enable AI code detection
+  enabled: true
+
+  # Minimum confidence score to flag as AI-generated (0.0-1.0)
+  confidence_threshold: 0.7
+
+output:
+  # Output format: terminal, json, html
+  format: terminal
+
+  # Verbosity level: quiet, normal, verbose
+  verbosity: normal
+
+integrations:
+  # Enable GitHub Actions integration
+  github_actions: false
+
+  # Enable pre-commit hook
+  pre_commit_hook: false

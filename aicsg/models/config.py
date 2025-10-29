@@ -2,7 +2,7 @@
 
 from typing import Optional
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from .vulnerability import Severity
 
@@ -56,7 +56,4 @@ class AICSGConfig(BaseModel):
     output: OutputConfig = Field(default_factory=OutputConfig)
     integrations: IntegrationsConfig = Field(default_factory=IntegrationsConfig)
 
-    class Config:
-        """Pydantic configuration."""
-
-        use_enum_values = False
+    model_config = ConfigDict(use_enum_values=False)

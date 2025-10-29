@@ -155,12 +155,12 @@ class AICodeDetector:
             if var in self.GENERIC_VARIABLE_NAMES
         )
 
-        if generic_var_count > 3:
+        if generic_var_count >= 3:
             indicators.append(
                 f"High usage of generic variable names ({generic_var_count} instances)"
             )
             patterns_found["generic_variables"] = generic_var_count
-            total_score += min(generic_var_count / 10.0, 0.3)
+            total_score += min(generic_var_count / 6.0, 0.5)
 
         # Check for boilerplate comments
         boilerplate_comment_count = 0
@@ -168,12 +168,12 @@ class AICodeDetector:
             matches = pattern.findall(code)
             boilerplate_comment_count += len(matches)
 
-        if boilerplate_comment_count > 2:
+        if boilerplate_comment_count >= 2:
             indicators.append(
                 f"Boilerplate comment patterns detected ({boilerplate_comment_count} instances)"
             )
             patterns_found["boilerplate_comments"] = boilerplate_comment_count
-            total_score += min(boilerplate_comment_count / 5.0, 0.3)
+            total_score += min(boilerplate_comment_count / 3.0, 0.5)
 
         # Check for generic function names
         function_patterns = {

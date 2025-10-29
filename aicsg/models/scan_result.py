@@ -2,7 +2,7 @@
 
 from typing import Any
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from .vulnerability import Severity, Vulnerability
 
@@ -41,10 +41,7 @@ class ScanResult(BaseModel):
         0.0, ge=0.0, le=100.0, description="Overall risk score (0-100)"
     )
 
-    class Config:
-        """Pydantic configuration."""
-
-        use_enum_values = False
+    model_config = ConfigDict(use_enum_values=False)
 
     def get_critical_count(self) -> int:
         """Get count of critical vulnerabilities."""
